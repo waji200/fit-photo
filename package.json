@@ -4,7 +4,7 @@
   "private": true,
   "description": "Make a photo fit a form: the exact size in pixels and under so many KB. It never leaves your computer.",
   "type": "module",
-  "scripts": { "test": "node --test \"test/*.test.js\"", "start": "npx --yes serve ." },
+  "scripts": { "test": "node --test test/*.test.js", "start": "npx --yes serve ." },
   "author": "Wajahat Baig (https://github.com/waji200)",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/waji200/fit-photo.git" }
