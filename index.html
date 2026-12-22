@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fit-photo: make a photo fit a form</title>
+  <meta name="description" content="Make a photo exactly the size a form asks for, in pixels or millimetres and under so many KB. The photo never leaves your computer.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='2' width='22' height='28' rx='3' fill='%230b6e4f'/><circle cx='16' cy='13' r='5' fill='%23fff'/><path d='M8 27c0-6 3-8 8-8s8 2 8 8z' fill='%23fff'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Make a photo fit a form</h1>
+      <p>“600 by 600 pixels, JPEG, not more than 240 KB.” Put your photo in, say what the form wants, and save. Everything happens on your own device. The photo isn’t uploaded anywhere.</p>
+    </header>
+    <section class="stage">
+      <div id="frame" tabindex="0" role="application" aria-label="Your photo. Drag it, or use the arrow keys, to choose the part you want">
+        <canvas id="view"></canvas>
+        <button id="pick" type="button"><b>Choose a photo</b><span>or drop it here, or paste it</span></button>
+      </div>
+      <div class="under">
+        <label class="zoom">Closer <input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+        <button id="other" type="button" class="plain">Another photo</button>
+        <button id="try" type="button" class="plain">Try it with a drawing</button>
+      </div>
+      <input id="file" type="file" accept="image/*" hidden>
+    </section>
+    <form id="ask" autocomplete="off">
+      <label>The form is for <select id="preset"></select></label>
+      <fieldset>
+        <legend>Size</legend>
+        <label>wide <input id="width" type="number" min="1" max="8000" step="any" inputmode="decimal"></label>
+        <span aria-hidden="true">×</span>
+        <label>high <input id="height" type="number" min="1" max="8000" step="any" inputmode="decimal"></label>
+        <select id="unit" aria-label="unit"><option value="px">pixels</option><option value="mm">mm</option></select>
+        <label id="dpi-label" hidden>at <input id="dpi" type="number" min="72" max="1200" value="300"> dpi</label>
+      </fieldset>
+      <fieldset>
+        <legend>File</legend>
+        <label>at least <input id="min" type="number" min="0" max="50000" step="any" inputmode="decimal"></label>
+        <label>at most <input id="max" type="number" min="1" max="50000" step="any" inputmode="decimal"></label>
+        <span>KB</span>
+      </fieldset>
+      <p id="source"></p>
+      <output id="report" aria-live="polite"></output>
+      <a id="save" class="save" role="button" aria-disabled="true">Save the photo</a>
+      <p class="small">The new file has no camera data in it, so no place, no date and no phone model.</p>
+    </form>
+  </main>
+  <footer><a href="https://github.com/waji200/fit-photo">How it works</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
